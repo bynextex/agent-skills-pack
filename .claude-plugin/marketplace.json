@@ -1,0 +1,31 @@
+{
+  "name": "agent-skills-pack",
+  "id": "agent-skills-pack",
+  "owner": {
+    "name": "bynextex"
+  },
+  "metadata": {
+    "description": "Production-ready SKILL.md modules for AI coding agents: Rust engineering, atomic Git PR workflows, token efficiency, and API contracts.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills-pack",
+      "source": "./",
+      "description": "Four deterministic SKILL.md modules: rust-expert, git-pr-architect, token-optimizer, and api-guardian.",
+      "version": "1.0.0",
+      "author": {
+        "name": "bynextex"
+      },
+      "keywords": [
+        "rust",
+        "git",
+        "token-optimization",
+        "api",
+        "skills",
+        "coding-agents"
+      ],
+      "category": "development"
+    }
+  ]
+}

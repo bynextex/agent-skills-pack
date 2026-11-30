@@ -1,0 +1,22 @@
+{
+  "name": "agent-skills-pack",
+  "description": "Production-ready SKILL.md modules for AI coding agents: rust-expert, git-pr-architect, token-optimizer, and api-guardian.",
+  "version": "1.0.0",
+  "author": {
+    "name": "bynextex"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rust",
+    "git",
+    "token-optimization",
+    "api",
+    "skills"
+  ],
+  "skills": [
+    "./skills/rust-expert",
+    "./skills/git-pr-architect",
+    "./skills/token-optimizer",
+    "./skills/api-guardian"
+  ]
+}

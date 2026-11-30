@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Validate SKILL.md structure and frontmatter across skills/*/SKILL.md."""
+"""Validate SKILL.md structure, frontmatter, and plugin manifests."""
 
+import json
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
+PLUGIN_JSON = ROOT / ".claude-plugin" / "plugin.json"
+MARKETPLACE_JSON = ROOT / ".claude-plugin" / "marketplace.json"
 REQUIRED_FIELDS = ("name", "description", "license")
 
 
@@ -59,12 +62,28 @@ def validate() -> int:
         if len(body.strip()) < 100:
             errors.append(f"{skill_file}: skill body is too short (<100 chars)")
 
+    for manifest_path, required_keys in [
+        (PLUGIN_JSON, ("name", "version", "skills")),
+        (MARKETPLACE_JSON, ("name", "owner", "plugins")),
+    ]:
+        if not manifest_path.is_file():
+            errors.append(f"Missing plugin manifest: {manifest_path}")
+            continue
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in {manifest_path}: {exc}")
+            continue
+        for key in required_keys:
+            if not data.get(key):
+                errors.append(f"{manifest_path.name}: missing required key '{key}'")
+
     if errors:
         for err in errors:
             print(f"FAIL: {err}", file=sys.stderr)
         return 1
 
-    print(f"OK: validated {len(skill_files)} skills successfully.")
+    print(f"OK: validated {len(skill_files)} skills and plugin manifests successfully.")
     return 0
 
 

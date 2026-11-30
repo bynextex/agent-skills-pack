@@ -3,9 +3,9 @@
 [![Validate Skills](https://github.com/bynextex/agent-skills-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/bynextex/agent-skills-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-Production-ready `SKILL.md` rulesets for AI coding agents (Claude Code, Cursor, Antigravity, Codex). Built to eliminate common LLM coding pitfalls such as `.unwrap()` leaks in Rust, noisy token usage, messy Git commits, and breaking API changes.
+Production-ready `SKILL.md` rulesets for AI coding agents (Claude Desktop, Claude Code, Cursor, Antigravity, Codex). Built to eliminate common LLM coding pitfalls such as `.unwrap()` leaks in Rust, noisy token usage, messy Git commits, and breaking API changes.
 
-AI kodlama ajanlari (Claude Code, Cursor, Antigravity, Codex) icin uretim kalitesinde `SKILL.md` kural paketleri. Rust kodlarinda `.unwrap()` sizintilari, gereksiz token tuketimi, karisik Git commitleri ve API sozlesme ihlalleri gibi yaygin LLM hatalarini engellemek icin gelistirilmistir.
+AI kodlama ajanlari (Claude Desktop, Claude Code, Cursor, Antigravity, Codex) icin uretim kalitesinde `SKILL.md` kural paketleri. Rust kodlarinda `.unwrap()` sizintilari, gereksiz token tuketimi, karisik Git commitleri ve API sozlesme ihlalleri gibi yaygin LLM hatalarini engellemek icin gelistirilmistir.
 
 ## English Overview
 
@@ -18,7 +18,54 @@ AI kodlama ajanlari (Claude Code, Cursor, Antigravity, Codex) icin uretim kalite
 | `token-optimizer` | Reduces token burn by 50-70% via `rg` search-before-read, bounded line ranges, and filtered command output. |
 | `api-guardian` | Enforces contract-first REST/OpenAPI/JSON validation, consistent error shapes, and backward compatibility. |
 
-### Quick Install
+### Install
+
+Choose your tool below. Each command works standalone.
+
+#### 1. Claude Desktop (Plugins UI)
+
+Open **Plugins -> Add -> Add Marketplace** and enter:
+
+```text
+bynextex/agent-skills-pack
+```
+
+*(If your client requires a full URL, use `https://github.com/bynextex/agent-skills-pack.git`)*
+
+Then install **agent-skills-pack** from the marketplace list.
+
+#### 2. Claude Code
+
+**Option A: Plugin Marketplace (recommended)**
+
+Run inside Claude Code:
+```text
+/plugin marketplace add bynextex/agent-skills-pack
+```
+
+Then install the plugin:
+```text
+/plugin install agent-skills-pack@agent-skills-pack
+```
+
+**Option B: Project `CLAUDE.md`**
+```bash
+curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/CLAUDE.md -o CLAUDE.md
+```
+
+#### 3. Cursor
+
+Add as a project rule (`.cursor/rules/agent-skills-pack.mdc`):
+```bash
+mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/.cursor/rules/agent-skills-pack.mdc -o .cursor/rules/agent-skills-pack.mdc
+```
+
+Or install as personal skills:
+```bash
+curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash -s -- "$HOME/.cursor/skills"
+```
+
+#### 4. Antigravity
 
 **macOS / Linux:**
 ```bash
@@ -30,9 +77,16 @@ curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/ins
 irm https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.ps1 | iex
 ```
 
-**Project-local install:**
+#### 5. Codex (OpenAI Codex CLI)
+
+**Global skills (`~/.codex/skills`):**
 ```bash
-./install.sh ./.agents/skills
+curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash -s -- "$HOME/.codex/skills"
+```
+
+**Per-project `AGENTS.md`:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/AGENTS.md -o AGENTS.md
 ```
 
 ### Validation
@@ -54,7 +108,40 @@ python scripts/validate_skills.py
 | `token-optimizer` | Okumadan once `rg` ile arama, sinirli satir okuma ve filtrelenmis komut ciktilariyla token maliyetini %50-70 dusurur. |
 | `api-guardian` | Kod uretiminden once REST/OpenAPI/JSON sozlesmelerini, hata formatlarini ve geriye donuk uyumlulugu dogrular. |
 
-### Hizli Kurulum
+### Kurulum
+
+Kullandiginiz araca gore asagidaki tek satirlik komutu calistirin veya kopyalayin:
+
+#### 1. Claude Desktop (Masaustu Uygulamasi)
+
+**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini acip su degeri yapistirin:
+
+```text
+bynextex/agent-skills-pack
+```
+
+*(Tam URL gerekirse `https://github.com/bynextex/agent-skills-pack.git` adresini kullanin.)*
+
+#### 2. Claude Code
+
+Pazar yerini ekleyin:
+```text
+/plugin marketplace add bynextex/agent-skills-pack
+```
+
+Ardindan eklentiyi kurun:
+```text
+/plugin install agent-skills-pack@agent-skills-pack
+```
+
+#### 3. Cursor
+
+Proje kurali olarak eklemek icin:
+```bash
+mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/.cursor/rules/agent-skills-pack.mdc -o .cursor/rules/agent-skills-pack.mdc
+```
+
+#### 4. Antigravity
 
 **macOS / Linux:**
 ```bash
@@ -64,6 +151,12 @@ curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/ins
 **Windows (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.ps1 | iex
+```
+
+#### 5. Codex (OpenAI Codex CLI)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash -s -- "$HOME/.codex/skills"
 ```
 
 ## License / Lisans

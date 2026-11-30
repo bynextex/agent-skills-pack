@@ -1,0 +1,11 @@
+---
+description: Engineering guardrails for Rust error handling and borrowing, atomic Conventional Commits, token-efficient file reading, and contract-first API validation.
+alwaysApply: true
+---
+
+# Agent Skills Pack
+
+1. **Rust Expert**: Avoid `.unwrap()`/`.expect()` outside tests; use `thiserror`/`anyhow`; prefer `&str`/`&[T]` slices; verify with `cargo fmt -- --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.
+2. **Git & PR Architect**: Keep one logical change per commit; use Conventional Commits (`feat`, `fix`, `refactor`, `docs`, `test`, `chore`); never force-push main or skip hooks.
+3. **Token Optimizer**: Search with `rg -n` before reading files; read bounded line ranges; filter verbose test/build logs.
+4. **API Guardian**: Inspect OpenAPI/schemas before coding; use consistent error envelopes; keep response fields backward-compatible.
