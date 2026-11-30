@@ -34,8 +34,6 @@ bynextex/agent-skills-pack
 
 Then install **agent-skills-pack** from the marketplace list.
 
-> **Submitting to Anthropic Plugin Directory:** Set **Repository** to `https://github.com/bynextex/agent-skills-pack` and **Plugin path** to `plugin`.
-
 #### 2. Claude Code
 
 **Option A: Plugin Marketplace (recommended)**
@@ -116,8 +114,6 @@ bynextex/agent-skills-pack
 ```
 
 *(Tam URL gerekirse `https://github.com/bynextex/agent-skills-pack.git` adresini kullanin.)*
-
-> **Anthropic Plugin Directory gonderimi icin:** **Depo** alanina `https://github.com/bynextex/agent-skills-pack`, **Plugin path** alanina `plugin` yazin.
 
 #### 2. Claude Code
 
