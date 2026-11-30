@@ -5,7 +5,7 @@
 
 Production-ready `SKILL.md` rulesets for AI coding agents (Claude Desktop, Claude Code, Cursor, Antigravity, Codex). Built to eliminate common LLM coding pitfalls such as `.unwrap()` leaks in Rust, noisy token usage, messy Git commits, and breaking API changes.
 
-AI kodlama ajanlari (Claude Desktop, Claude Code, Cursor, Antigravity, Codex) icin uretim kalitesinde `SKILL.md` kural paketleri. Rust kodlarinda `.unwrap()` sizintilari, gereksiz token tuketimi, karisik Git commitleri ve API sozlesme ihlalleri gibi yaygin LLM hatalarini engellemek icin gelistirilmistir.
+AI kodlama ajanları (Claude Desktop, Claude Code, Cursor, Antigravity, Codex) için üretim kalitesinde `SKILL.md` kural paketleri. Rust kodlarında `.unwrap()` sızıntıları, gereksiz token tüketimi, karışık Git commitleri ve API sözleşme ihlalleri gibi yaygın LLM hatalarını engellemek için geliştirilmiştir.
 
 ## English Overview
 
@@ -92,28 +92,28 @@ python scripts/validate_skills.py
 
 ---
 
-## Turkce Ozet
+## Türkçe Özet
 
 ### Dahil Edilen Skiller
 
-| Skill | Amac |
+| Skill | Amaç |
 | :--- | :--- |
-| `rust-expert` | Idiomatik Rust (`thiserror`/`anyhow`), sifir kopyali odunc alma ve `fmt`/`clippy`/`test` dogrulama dongusunu zorunlu kilar. |
-| `git-pr-architect` | Atomik Conventional Commits, temiz diff ve yapilandirilmis PR aciklamalari uretir. |
-| `token-optimizer` | Okumadan once `rg` ile arama, sinirli satir okuma ve filtrelenmis komut ciktilariyla token maliyetini %50-70 dusurur. |
-| `api-guardian` | Kod uretiminden once REST/OpenAPI/JSON sozlesmelerini, hata formatlarini ve geriye donuk uyumlulugu dogrular. |
+| `rust-expert` | İdiomatik Rust (`thiserror`/`anyhow`), sıfır kopyalı ödünç alma ve `fmt`/`clippy`/`test` doğrulama döngüsünü zorunlu kılar. |
+| `git-pr-architect` | Atomik Conventional Commits, temiz diff ve yapılandırılmış PR açıklamaları üretir. |
+| `token-optimizer` | Okumadan önce `rg` ile arama, sınırlı satır okuma ve filtrelenmiş komut çıktılarıyla token maliyetini %50-70 düşürür. |
+| `api-guardian` | Kod üretiminden önce REST/OpenAPI/JSON sözleşmelerini, hata formatlarını ve geriye dönük uyumluluğu doğrular. |
 
 ### Kurulum
 
-#### 1. Claude Desktop (Masaustu Uygulamasi)
+#### 1. Claude Desktop (Masaüstü Uygulaması)
 
-**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini acip su degeri yapistirin:
+**Eklentiler -> Ekle -> Pazar yeri ekle** penceresini açıp şu değeri yapıştırın:
 
 ```text
 bynextex/agent-skills-pack
 ```
 
-*(Tam URL gerekirse `https://github.com/bynextex/agent-skills-pack.git` adresini kullanin.)*
+*(Tam URL gerekirse `https://github.com/bynextex/agent-skills-pack.git` adresini kullanın.)*
 
 #### 2. Claude Code
 
