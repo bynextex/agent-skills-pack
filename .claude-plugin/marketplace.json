@@ -1,6 +1,5 @@
 {
   "name": "agent-skills-pack",
-  "id": "agent-skills-pack",
   "owner": {
     "name": "bynextex"
   },
@@ -11,7 +10,7 @@
   "plugins": [
     {
       "name": "agent-skills-pack",
-      "source": "./",
+      "source": "./plugin",
       "description": "Four deterministic SKILL.md modules: rust-expert, git-pr-architect, token-optimizer, and api-guardian.",
       "version": "1.0.0",
       "author": {

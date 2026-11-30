@@ -11,7 +11,7 @@ echo "Cloning agent-skills-pack..."
 git clone --depth 1 "$REPO_URL" "$TMP_DIR/repo" >/dev/null 2>&1
 
 mkdir -p "$TARGET_DIR"
-for skill in "$TMP_DIR/repo/skills/"*; do
+for skill in "$TMP_DIR/repo/plugin/skills/"*; do
   name="$(basename "$skill")"
   rm -rf "$TARGET_DIR/$name"
   cp -R "$skill" "$TARGET_DIR/$name"

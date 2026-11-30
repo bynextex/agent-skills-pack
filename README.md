@@ -34,6 +34,8 @@ bynextex/agent-skills-pack
 
 Then install **agent-skills-pack** from the marketplace list.
 
+> **Submitting to Anthropic Plugin Directory:** Set **Repository** to `https://github.com/bynextex/agent-skills-pack` and **Plugin path** to `plugin`.
+
 #### 2. Claude Code
 
 **Option A: Plugin Marketplace (recommended)**
@@ -60,28 +62,23 @@ Add as a project rule (`.cursor/rules/agent-skills-pack.mdc`):
 mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/.cursor/rules/agent-skills-pack.mdc -o .cursor/rules/agent-skills-pack.mdc
 ```
 
-Or install as personal skills:
-```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash -s -- "$HOME/.cursor/skills"
-```
-
 #### 4. Antigravity
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash
+git clone --depth 1 https://github.com/bynextex/agent-skills-pack.git /tmp/asp-pack && bash /tmp/asp-pack/install.sh && rm -rf /tmp/asp-pack
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.ps1 | iex
+git clone --depth 1 https://github.com/bynextex/agent-skills-pack.git "$env:TEMP\asp-pack"; & "$env:TEMP\asp-pack\install.ps1"; Remove-Item -Recurse -Force "$env:TEMP\asp-pack"
 ```
 
 #### 5. Codex (OpenAI Codex CLI)
 
 **Global skills (`~/.codex/skills`):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash -s -- "$HOME/.codex/skills"
+git clone --depth 1 https://github.com/bynextex/agent-skills-pack.git /tmp/asp-pack && bash /tmp/asp-pack/install.sh "$HOME/.codex/skills" && rm -rf /tmp/asp-pack
 ```
 
 **Per-project `AGENTS.md`:**
@@ -110,8 +107,6 @@ python scripts/validate_skills.py
 
 ### Kurulum
 
-Kullandiginiz araca gore asagidaki tek satirlik komutu calistirin veya kopyalayin:
-
 #### 1. Claude Desktop (Masaustu Uygulamasi)
 
 **Eklentiler -> Ekle -> Pazar yeri ekle** penceresini acip su degeri yapistirin:
@@ -122,21 +117,17 @@ bynextex/agent-skills-pack
 
 *(Tam URL gerekirse `https://github.com/bynextex/agent-skills-pack.git` adresini kullanin.)*
 
+> **Anthropic Plugin Directory gonderimi icin:** **Depo** alanina `https://github.com/bynextex/agent-skills-pack`, **Plugin path** alanina `plugin` yazin.
+
 #### 2. Claude Code
 
-Pazar yerini ekleyin:
 ```text
 /plugin marketplace add bynextex/agent-skills-pack
-```
-
-Ardindan eklentiyi kurun:
-```text
 /plugin install agent-skills-pack@agent-skills-pack
 ```
 
 #### 3. Cursor
 
-Proje kurali olarak eklemek icin:
 ```bash
 mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/.cursor/rules/agent-skills-pack.mdc -o .cursor/rules/agent-skills-pack.mdc
 ```
@@ -145,18 +136,18 @@ mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/bynextex/
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash
+git clone --depth 1 https://github.com/bynextex/agent-skills-pack.git /tmp/asp-pack && bash /tmp/asp-pack/install.sh && rm -rf /tmp/asp-pack
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.ps1 | iex
+git clone --depth 1 https://github.com/bynextex/agent-skills-pack.git "$env:TEMP\asp-pack"; & "$env:TEMP\asp-pack\install.ps1"; Remove-Item -Recurse -Force "$env:TEMP\asp-pack"
 ```
 
 #### 5. Codex (OpenAI Codex CLI)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bynextex/agent-skills-pack/main/install.sh | bash -s -- "$HOME/.codex/skills"
+git clone --depth 1 https://github.com/bynextex/agent-skills-pack.git /tmp/asp-pack && bash /tmp/asp-pack/install.sh "$HOME/.codex/skills" && rm -rf /tmp/asp-pack
 ```
 
 ## License / Lisans
